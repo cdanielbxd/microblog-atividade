@@ -63,3 +63,5 @@ npm run build
 Este projeto foi desenvolvido como um microblog fullstack, com foco em aprendizado de integração entre frontend e backend, autenticação e manipulação de posts.
 
 A estrutura foi organizada em duas partes independentes (backend/ e frontend/), permitindo execução local simples e futura escalabilidade.
+
+Última atualização: 2026
