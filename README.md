@@ -1,83 +1,65 @@
-# Microblog Full Stack
+📌 Como executar o projeto
 
-Projeto de atividade academica para construir um microblog completo com backend em Node.js/Fastify/Prisma/PostgreSQL e frontend em React/Vite/Tailwind.
+Este projeto é um microblog fullstack, composto por backend e frontend, desenvolvido para execução local.
 
-## Objetivo
-- Cadastro de usuario
-- Login com JWT
-- Perfil publico por username
-- Criacao, edicao e exclusao de posts pelo dono
-- Feed publico de posts
+1. Banco de dados
 
-## Stack
-- Backend: Node.js, Fastify, TypeScript, Prisma, PostgreSQL, JWT
-- Frontend: React, Vite, TypeScript, Tailwind CSS, React Router, Axios
+O sistema utiliza PostgreSQL como banco principal.
 
-## Estrutura
-```txt
-.
-|-- backend/
-|-- frontend/
-|-- .vscode/
-|-- README.md
-`-- tsconfig.json
-```
+Configure o arquivo .env dentro do backend com:
 
-## Como executar
-
-### 1. Banco de dados
-O projeto esta configurado para usar PostgreSQL local:
-
-```env
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/microblog"
-```
 
-Se necessario, use o arquivo `backend/.env.example` como referencia.
+Você pode se basear no arquivo .env.example disponível no backend.
 
-### 2. Backend
-```bash
+2. Backend
+
+Para iniciar a API:
+
 cd backend
 npm install
 npx prisma migrate dev --name init
 npm run dev
-```
 
-API esperada em:
-- `http://localhost:3333`
-- `http://localhost:3333/health`
+A API ficará disponível em:
 
-### 3. Frontend
-```bash
+http://localhost:3333
+http://localhost:3333/health
+3. Frontend
+
+Para iniciar a aplicação web:
+
 cd frontend
 npm install
 npm run dev
-```
 
-Aplicacao esperada em:
-- `http://localhost:5173`
+O front estará rodando em:
 
-### 4. Subir tudo pela raiz
-```bash
+http://localhost:5173
+4. Execução completa (raiz do projeto)
+
+Também é possível subir tudo de uma vez:
+
 npm install
 npm run dev
-```
 
-Esse comando sobe backend e frontend juntos.
+Esse comando inicia tanto o backend quanto o frontend simultaneamente.
 
-## Build
-```bash
+🧠 Regras de negócio
+Qualquer usuário pode visualizar posts e perfis.
+Apenas usuários autenticados podem criar, editar e excluir seus próprios posts.
+Todas as permissões são validadas no backend.
+O frontend atua apenas como interface, sem responsabilidade de segurança.
+📦 Build para produção
+
+Para gerar versões otimizadas:
+
 cd backend
 npm run build
-
-cd ../frontend
+cd frontend
 npm run build
-```
+📌 Sobre o projeto
 
-## Regras de negocio
-1. Visitantes podem ver feed, perfil e posts.
-2. Usuario autenticado pode criar e gerenciar apenas seus posts.
-3. Permissoes devem ser validadas no backend.
-4. O frontend nao e camada de seguranca.
+Este projeto foi desenvolvido como um microblog fullstack, com foco em aprendizado de integração entre frontend e backend, autenticação e manipulação de posts.
 
-## Observacao
-O repositorio contem a implementacao completa do projeto em `backend/` e `frontend/`, pronta para execucao local e publicacao.
+A estrutura foi organizada em duas partes independentes (backend/ e frontend/), permitindo execução local simples e futura escalabilidade.
